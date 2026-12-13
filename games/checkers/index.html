@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f0a18">
+  <title>Checkers · Nooremberg Arcade</title>
+  <meta name="description" content="Classic checkers with a modern twist. Play against the AI or a friend.">
+  <link rel="shortcut icon" type="image/png" href="../../assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="game.css">
+  <script data-goatcounter="https://njafri.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="hud">
+    <div class="hud-inner">
+      <a class="hud-btn" href="../index.html">BACK</a>
+      <div class="hud-title">CHECKERS</div>
+      <button class="hud-btn" id="new-game-btn" type="button">NEW GAME</button>
+    </div>
+  </header>
+
+  <main class="game-container">
+    <aside class="player-panel left" id="player-dark">
+      <div class="player-avatar dark-piece"></div>
+      <div class="player-info">
+        <span class="player-name">DARK</span>
+        <span class="player-captures" id="dark-captures">0 captures</span>
+      </div>
+      <div class="player-turn-indicator"></div>
+    </aside>
+
+    <section class="board-section">
+      <div class="board-frame">
+        <div class="board" id="board"></div>
+      </div>
+      <div class="game-status" id="status">Dark moves first</div>
+    </section>
+
+    <aside class="player-panel right" id="player-light">
+      <div class="player-turn-indicator"></div>
+      <div class="player-info">
+        <span class="player-name">LIGHT</span>
+        <span class="player-captures" id="light-captures">0 captures</span>
+      </div>
+      <div class="player-avatar light-piece"></div>
+    </aside>
+  </main>
+
+  <div class="controls-bar">
+    <button class="ctrl-btn" id="vs-ai-btn" type="button">
+      <span class="ctrl-icon">🤖</span>
+      <span class="ctrl-label">VS AI</span>
+    </button>
+    <button class="ctrl-btn active" id="vs-human-btn" type="button">
+      <span class="ctrl-icon">👥</span>
+      <span class="ctrl-label">2 PLAYERS</span>
+    </button>
+    <button class="ctrl-btn" id="undo-btn" type="button">
+      <span class="ctrl-icon">↩</span>
+      <span class="ctrl-label">UNDO</span>
+    </button>
+  </div>
+
+  <div class="modal-overlay hidden" id="game-over-modal">
+    <div class="modal-card">
+      <div class="modal-crown">👑</div>
+      <h2 id="winner-text">LIGHT WINS!</h2>
+      <p class="modal-stats" id="game-stats">12 captures · 24 moves</p>
+      <div class="modal-actions">
+        <button class="modal-btn primary" id="play-again-btn">PLAY AGAIN</button>
+        <button class="modal-btn" id="close-modal-btn">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
